@@ -1,48 +1,105 @@
-# 1040WindowIo
+# Ten Fourty
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+An Nx monorepo with Angular 21 frontend and NestJS backend for interactive 3D globe visualization.
 
-## Development server
+## Project Structure
 
-To start a local development server, run:
-
-```bash
-ng serve
+```
+ten-forty/
+├── apps/
+│   ├── frontend/          # Angular 21 application
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── d3-globe/           # D3.js globe component
+│   │   │   │   └── mapbox-globe/       # Mapbox GL JS globe component
+│   │   │   └── environments/
+│   │   └── project.json
+│   └── backend/           # NestJS application
+│       ├── src/
+│       └── project.json
+├── nx.json                # Nx workspace configuration
+└── package.json
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Development Servers
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Start Frontend Only
 ```bash
-ng generate component component-name
+npm start
+# or
+npx nx serve frontend
+```
+Frontend will be available at `http://localhost:4200/`
+
+### Start Backend Only
+```bash
+npm run start:backend
+# or
+npx nx serve backend
+```
+Backend will be available at `http://localhost:3000/`
+
+### Start Both Applications
+```bash
+npm run start:all
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
+This runs both frontend and backend in parallel.
 
 ## Building
 
-To build the project run:
-
+### Build Frontend
 ```bash
-ng build
+npm run build
+# or
+npx nx build frontend
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+### Build Backend
 ```bash
-ng test
+npm run build:backend
+# or
+npx nx build backend
 ```
+
+### Build Both Applications
+```bash
+npm run build:all
+```
+
+Build artifacts will be stored in the `dist/` directory.
+
+## Running Tests
+
+### Test Frontend
+```bash
+npm test
+# or
+npx nx test frontend
+```
+
+### Test All Projects
+```bash
+npm run test:all
+```
+
+## Environment Configuration
+
+The frontend uses environment files for configuration (e.g., Mapbox API token):
+
+- `apps/frontend/src/environments/environment.ts` - Development environment
+- `apps/frontend/src/environments/environment.prod.ts` - Production environment
+
+**Note:** Environment files are gitignored. Copy from examples and add your own API keys.
+
+## Backend API
+
+The NestJS backend provides the following endpoints:
+
+- `GET /` - Hello message
+- `GET /health` - Health check endpoint
+
+CORS is enabled for `http://localhost:4200` by default.
 
 ## Running end-to-end tests
 
