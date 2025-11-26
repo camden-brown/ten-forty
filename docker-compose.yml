@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: ten-forty-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ten_forty
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ten_forty"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: ten-forty-backend
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: ten_forty
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Development backend with hot-reload
+  backend-dev:
+    image: node:24-alpine
+    container_name: ten-forty-backend-dev
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: ten_forty
+      NODE_ENV: development
+    volumes:
+      - .:/app
+    command: npx nx serve backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

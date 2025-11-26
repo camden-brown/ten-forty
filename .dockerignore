@@ -1,0 +1,32 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+tmp
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files (use docker-compose environment instead)
+.env
+.env.*
+!.env.example
+
+# Test files
+coverage
+*.spec.ts
+*.test.ts
+
+# Misc
+.DS_Store
+Thumbs.db

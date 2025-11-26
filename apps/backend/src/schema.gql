@@ -1,0 +1,139 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateGroupInput {
+  metadata: JSON
+  name: String!
+  parentGroupId: ID
+  tenantId: ID!
+}
+
+input CreateGroupUserInput {
+  groupId: ID
+  role: String!
+  tenantId: ID!
+  userId: ID!
+}
+
+input CreateTenantInput {
+  name: String!
+  slug: String!
+}
+
+input CreateUserInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Group {
+  children: [Group!]
+  createdAt: DateTime!
+  groupUsers: [GroupUser!]
+  id: ID!
+  name: String!
+  parentGroup: Group
+  parentGroupId: ID
+  tenant: Tenant!
+  tenantId: ID!
+  updatedAt: DateTime!
+}
+
+type GroupUser {
+  createdAt: DateTime!
+  group: Group
+  groupId: ID
+  id: ID!
+  tenant: Tenant!
+  tenantId: ID!
+  updatedAt: DateTime!
+  user: User!
+  userId: ID!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+type Mutation {
+  createGroup(input: CreateGroupInput!): Group!
+  createGroupUser(input: CreateGroupUserInput!): GroupUser!
+  createTenant(input: CreateTenantInput!): Tenant!
+  createUser(input: CreateUserInput!): User!
+  removeGroup(id: ID!): Boolean!
+  removeGroupUser(id: ID!): Boolean!
+  removeTenant(id: ID!): Boolean!
+  removeUser(id: ID!): Boolean!
+  updateGroup(id: ID!, input: UpdateGroupInput!): Group
+  updateGroupUser(id: ID!, input: UpdateGroupUserInput!): GroupUser
+  updateTenant(id: ID!, input: UpdateTenantInput!): Tenant
+  updateUser(id: ID!, input: UpdateUserInput!): User
+}
+
+type Query {
+  group(id: ID!): Group
+  groupUser(id: ID!): GroupUser
+  groupUsers: [GroupUser!]!
+  groupUsersByGroup(groupId: ID!): [GroupUser!]!
+  groupUsersByTenant(tenantId: ID!): [GroupUser!]!
+  groupUsersByUser(userId: ID!): [GroupUser!]!
+  groups(tenantId: ID): [Group!]!
+  rootGroups(tenantId: ID!): [Group!]!
+  tenant(id: ID!): Tenant
+  tenantBySlug(slug: String!): Tenant
+  tenantLevelUsers(tenantId: ID!): [GroupUser!]!
+  tenants: [Tenant!]!
+  user(id: ID!): User
+  userByEmail(email: String!): User
+  users: [User!]!
+}
+
+type Tenant {
+  createdAt: DateTime!
+  groupUsers: [GroupUser!]
+  groups: [Group!]
+  id: ID!
+  name: String!
+  slug: String!
+  updatedAt: DateTime!
+}
+
+input UpdateGroupInput {
+  metadata: JSON
+  name: String
+  parentGroupId: ID
+}
+
+input UpdateGroupUserInput {
+  groupId: ID
+  role: String
+}
+
+input UpdateTenantInput {
+  name: String
+  slug: String
+}
+
+input UpdateUserInput {
+  email: String
+  firstName: String
+  lastName: String
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  firstName: String!
+  groupUsers: [GroupUser!]
+  id: ID!
+  lastName: String!
+  name: String!
+  updatedAt: DateTime!
+}
