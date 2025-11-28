@@ -16,11 +16,10 @@ import { User } from './user.entity';
 /**
  * Represents a user's assignment to a tenant and optionally a specific group.
  *
- * This is the join table that links users to tenants/groups with roles.
+ * This is the join table that links users to tenants/groups.
  * Key behaviors:
  * - `groupId: null` means the user belongs to the tenant but not a specific group
  * - A user can have multiple GroupUser records for the same tenant (different groups)
- * - Each record has a role defining the user's permissions in that context
  *
  * @example
  * ```typescript

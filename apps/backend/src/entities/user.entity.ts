@@ -14,7 +14,7 @@ import { GroupUser } from './group-user.entity';
  *
  * Users are global entities that can be assigned to multiple tenants
  * and groups through the GroupUser join table. A single user can belong
- * to multiple organizations with different roles in each.
+ * to multiple organizations.
  *
  * @example
  * ```typescript

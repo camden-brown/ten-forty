@@ -1,5 +1,5 @@
 import { InputType, Field, ID } from '@nestjs/graphql';
-import { IsNotEmpty, IsString, IsUUID, IsOptional, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsUUID, IsOptional } from 'class-validator';
 
 @InputType()
 export class CreateGroupUserInput {
@@ -17,12 +17,6 @@ export class CreateGroupUserInput {
   @IsOptional()
   @IsUUID()
   groupId?: string | null;
-
-  @Field()
-  @IsNotEmpty()
-  @IsString()
-  @MaxLength(100)
-  role: string;
 }
 
 @InputType()
@@ -31,10 +25,4 @@ export class UpdateGroupUserInput {
   @IsOptional()
   @IsUUID()
   groupId?: string | null;
-
-  @Field({ nullable: true })
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  role?: string;
 }
