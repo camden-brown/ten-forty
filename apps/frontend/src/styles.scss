@@ -1,7 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
-
+@use '@angular/material' as mat;
 /* Mapbox GL CSS */
 @import 'mapbox-gl/dist/mapbox-gl.css';
+
+$dark-theme: mat.m3-define-theme(
+  (
+    color: (
+      theme-type: dark,
+      primary: mat.$green-palette,
+    ),
+  )
+);
+
+html {
+  @include mat.theme($dark-theme);
+  color-scheme: dark;
+}
 
 * {
   margin: 0;
@@ -9,8 +22,12 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    sans-serif;
+  height: 100%;
+}
+
+body {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
   overflow: hidden;
 }
